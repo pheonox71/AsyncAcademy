@@ -1,5 +1,7 @@
 # AsyncAcademy
 
+[![CI](https://github.com/pheonox71/AsyncAcademy/actions/workflows/ci.yml/badge.svg)](https://github.com/pheonox71/AsyncAcademy/actions/workflows/ci.yml)
+
 A team-built learning management system for students and instructors: course catalogs, enrollment, assignments, grades, and tuition payments.
 
 This is my portfolio copy of a Weber State University group project. The [original repository](https://github.com/chr-lucas/AsyncAcademy) is public and licensed under AGPL-3.0.
@@ -124,7 +126,7 @@ The first successful start against an empty database seeds demo users, courses, 
 dotnet test AsyncAcademy/AsyncAcademy.sln
 ```
 
-The suite covers signup, course creation, enrollment, assignments, submissions, grades, and tuition updates, among other behaviors. Tests use a unique in-memory database name per test (`[TestInitialize]` creates a new GUID) so they do not collide.
+The suite covers signup, course creation, enrollment, assignments, submissions, grades, and tuition updates, among other behaviors. Tests use a unique in-memory database name per test (`[TestInitialize]` creates a new GUID) so they do not collide. GitHub Actions builds the solution and runs this test project on every push and pull request to `main`.
 
 **Selenium UI tests:** start the web app at `https://localhost:7082`, install Python dependencies (`selenium`), have Microsoft Edge and its WebDriver available, then from `SeleniumUItests/` run:
 
@@ -132,7 +134,7 @@ The suite covers signup, course creation, enrollment, assignments, submissions, 
 python main.py
 ```
 
-These scripts log in as the seeded demo accounts and exercise login, signup, profile updates, course registration, the to-do list, and assignment creation. They currently hardcode local and historical Azure URLs.
+These scripts log in as the seeded demo accounts and exercise login, signup, profile updates, course registration, the to-do list, and assignment creation. They currently hardcode local and historical Azure URLs. GitHub Actions does not run these UI tests; they need a running app, a seeded SQL Server database, and Microsoft Edge, so run them locally with `python main.py` from `SeleniumUItests/` after the app is up at `https://localhost:7082`.
 
 ## License
 
